@@ -1,0 +1,1429 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Social Star</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #0f0f0f;
+            color: white;
+        }
+
+        /* TOP BAR */
+
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: #151515;
+            border-bottom: 1px solid #333;
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .search {
+            width: 250px;
+            padding: 10px;
+            border: none;
+            border-radius: 20px;
+            background: #292929;
+            color: white;
+            outline: none;
+        }
+
+        /* PAGE */
+
+        .page {
+            display: flex;
+            justify-content: center;
+            padding-bottom: 100px;
+        }
+
+        .feed {
+            width: 560px;
+            max-width: 95%;
+        }
+
+        /* POST */
+
+        .post {
+            background: #1c1c1c;
+            border-radius: 15px;
+            margin: 25px 0;
+            overflow: hidden;
+            border: 1px solid #2f2f2f;
+        }
+
+        .post-header {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            gap: 10px;
+        }
+
+        .avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: #555;
+            object-fit: cover;
+        }
+
+        .username {
+            font-weight: bold;
+        }
+
+        .follow-button {
+            margin-left: auto;
+            padding: 8px 12px;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            background: #3b82f6;
+            color: white;
+        }
+
+        .media {
+            width: 100%;
+            max-height: 700px;
+            object-fit: contain;
+            display: block;
+            background: black;
+        }
+
+        .post-actions {
+            display: flex;
+            gap: 10px;
+            padding: 12px 15px 5px;
+        }
+
+        .action-button {
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        .liked {
+            color: #ff4d67;
+        }
+
+        .saved {
+            color: #ffd84d;
+        }
+
+        .like-count {
+            padding: 0 15px;
+            font-weight: bold;
+        }
+
+        .caption {
+            padding: 10px 15px;
+        }
+
+        .comments {
+            padding: 10px 15px;
+        }
+
+        .comments p {
+            margin: 5px 0;
+        }
+
+        .comment-box {
+            display: flex;
+            gap: 5px;
+            padding: 10px 15px 15px;
+        }
+
+        .comment-box input {
+            flex: 1;
+            padding: 10px;
+            border-radius: 8px;
+            border: none;
+            background: #303030;
+            color: white;
+        }
+
+        .comment-box button {
+            padding: 10px 14px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        /* BOTTOM NAV */
+
+        .bottom-nav {
+            position: fixed;
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: 15px;
+            z-index: 200;
+            background: #1b1b1b;
+            border: 1px solid #333;
+            border-radius: 25px;
+            padding: 8px;
+            display: flex;
+            gap: 5px;
+        }
+
+        .nav-button {
+            background: transparent;
+            border: none;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 18px;
+            cursor: pointer;
+        }
+
+        .nav-button:hover {
+            background: #333;
+        }
+
+        /* MODAL */
+
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.7);
+            z-index: 500;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-box {
+            background: #202020;
+            width: 450px;
+            max-width: 100%;
+            padding: 25px;
+            border-radius: 15px;
+        }
+
+        .modal-box input,
+        .modal-box textarea {
+            width: 100%;
+            margin: 8px 0;
+            padding: 12px;
+            border-radius: 8px;
+            border: none;
+            background: #303030;
+            color: white;
+        }
+
+        .modal-box textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .modal-box button {
+            padding: 10px 15px;
+            margin-top: 10px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        /* PROFILE */
+
+        .profile {
+            display: none;
+            width: 700px;
+            max-width: 95%;
+            margin: 30px auto;
+        }
+
+        .profile-header {
+            text-align: center;
+            background: #1c1c1c;
+            padding: 25px;
+            border-radius: 15px;
+        }
+
+        .profile-picture {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            background: #555;
+        }
+
+        .profile-stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin: 20px;
+        }
+
+        .profile-posts {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 5px;
+        }
+
+        .profile-posts img,
+        .profile-posts video {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            background: black;
+        }
+
+        /* DISCOVER */
+
+        .discover {
+            display: none;
+            width: 700px;
+            max-width: 95%;
+            margin: 30px auto;
+        }
+
+        .creator-card {
+            background: #1c1c1c;
+            margin-bottom: 10px;
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        /* CREATE */
+
+        .create-page {
+            display: none;
+            width: 600px;
+            max-width: 95%;
+            margin: 30px auto;
+        }
+
+        .create-box {
+            background: #1c1c1c;
+            padding: 25px;
+            border-radius: 15px;
+        }
+
+        .create-box input,
+        .create-box textarea,
+        .create-box select {
+            width: 100%;
+            margin: 8px 0;
+            padding: 12px;
+            border-radius: 8px;
+            border: none;
+            background: #303030;
+            color: white;
+        }
+
+        @media (max-width: 700px) {
+
+            .search {
+                width: 150px;
+            }
+
+            .bottom-nav {
+                width: 95%;
+                justify-content: space-around;
+            }
+
+            .nav-button {
+                padding: 10px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- TOP BAR -->
+
+    <div class="topbar">
+
+        <div class="logo">
+            🌟 Social Star
+        </div>
+
+        <input
+            id="searchInput"
+            class="search"
+            type="text"
+            placeholder="Search..."
+            oninput="searchUsers()"
+        >
+
+    </div>
+
+    <!-- HOME FEED -->
+
+    <div id="homePage" class="page">
+
+        <div class="feed">
+
+            <div id="feed"></div>
+
+        </div>
+
+    </div>
+
+    <!-- DISCOVER -->
+
+    <div id="discoverPage" class="discover">
+
+        <h1>Discover 🔎</h1>
+
+        <div id="discoverResults"></div>
+
+    </div>
+
+    <!-- PROFILE -->
+
+    <div id="profilePage" class="profile">
+
+        <div class="profile-header">
+
+            <img
+                id="profilePicture"
+                class="profile-picture"
+                src="https://via.placeholder.com/100"
+            >
+
+            <h1 id="profileUsername">@username</h1>
+
+            <p id="profileBio">Welcome to my Social Star profile!</p>
+
+            <div class="profile-stats">
+
+                <div>
+                    <strong id="postCount">0</strong>
+                    <br>
+                    Posts
+                </div>
+
+                <div>
+                    <strong id="followerCount">0</strong>
+                    <br>
+                    Followers
+                </div>
+
+                <div>
+                    <strong id="followingCount">0</strong>
+                    <br>
+                    Following
+                </div>
+
+            </div>
+
+            <button onclick="editProfile()">
+                Edit Profile
+            </button>
+
+            <button onclick="logOut()">
+                Log Out
+            </button>
+
+        </div>
+
+        <h2>Your Posts</h2>
+
+        <div id="profilePosts" class="profile-posts"></div>
+
+    </div>
+
+    <!-- CREATE PAGE -->
+
+    <div id="createPage" class="create-page">
+
+        <div class="create-box">
+
+            <h1>Create a Post ➕</h1>
+
+            <input
+                id="postFile"
+                type="file"
+                accept="image/*,video/*"
+            >
+
+            <textarea
+                id="postCaption"
+                placeholder="Write a caption..."
+            ></textarea>
+
+            <button onclick="createPost()">
+                Post
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- EDIT PROFILE MODAL -->
+
+    <div id="profileModal" class="modal">
+
+        <div class="modal-box">
+
+            <h2>Edit Profile</h2>
+
+            <input
+                id="editUsername"
+                type="text"
+                placeholder="Username"
+            >
+
+            <textarea
+                id="editBio"
+                placeholder="Bio"
+            ></textarea>
+
+            <input
+                id="editPicture"
+                type="text"
+                placeholder="Profile picture URL"
+            >
+
+            <button onclick="saveProfile()">
+                Save
+            </button>
+
+            <button onclick="closeProfileModal()">
+                Cancel
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- BOTTOM NAV -->
+
+    <div class="bottom-nav">
+
+        <button class="nav-button" onclick="showPage('home')">
+            🏠 Home
+        </button>
+
+        <button class="nav-button" onclick="showPage('discover')">
+            🔎 Discover
+        </button>
+
+        <button class="nav-button" onclick="showPage('create')">
+            ➕ Create
+        </button>
+
+        <button class="nav-button" onclick="showPage('profile')">
+            👤 Profile
+        </button>
+
+    </div>
+
+
+<script>
+
+let currentUser = localStorage.getItem("username");
+
+if (!currentUser) {
+    window.location.href = "index.html";
+}
+
+
+/* --------------------------------------------------
+   DEMO DATA
+-------------------------------------------------- */
+
+let posts = JSON.parse(localStorage.getItem("posts")) || [
+
+    {
+        id: 1,
+        username: "SocialStarUser",
+        type: "video",
+        source: "video.mp4",
+        caption: "Welcome to Social Star! 🌟",
+        likes: 0,
+        comments: [],
+        saved: false,
+        followers: 0
+    },
+
+    {
+        id: 2,
+        username: "CoolCreator",
+        type: "image",
+        source: "picture.jpg",
+        caption: "My first picture!",
+        likes: 0,
+        comments: [],
+        saved: false,
+        followers: 0
+    }
+
+];
+
+
+let following = JSON.parse(localStorage.getItem("following")) || [];
+let likedPosts = JSON.parse(localStorage.getItem("likedPosts")) || [];
+let savedPosts = JSON.parse(localStorage.getItem("savedPosts")) || [];
+
+
+/* --------------------------------------------------
+   SAVE DATA
+-------------------------------------------------- */
+
+function saveData() {
+
+    localStorage.setItem(
+        "posts",
+        JSON.stringify(posts)
+    );
+
+    localStorage.setItem(
+        "following",
+        JSON.stringify(following)
+    );
+
+    localStorage.setItem(
+        "likedPosts",
+        JSON.stringify(likedPosts)
+    );
+
+    localStorage.setItem(
+        "savedPosts",
+        JSON.stringify(savedPosts)
+    );
+
+}
+
+
+/* --------------------------------------------------
+   SHOW PAGE
+-------------------------------------------------- */
+
+function showPage(page) {
+
+    document.getElementById("homePage").style.display = "none";
+    document.getElementById("discoverPage").style.display = "none";
+    document.getElementById("profilePage").style.display = "none";
+    document.getElementById("createPage").style.display = "none";
+
+    if (page === "home") {
+
+        document.getElementById("homePage").style.display = "flex";
+
+        renderFeed();
+
+    }
+
+    if (page === "discover") {
+
+        document.getElementById("discoverPage").style.display = "block";
+
+        renderDiscover();
+
+    }
+
+    if (page === "profile") {
+
+        document.getElementById("profilePage").style.display = "block";
+
+        renderProfile();
+
+    }
+
+    if (page === "create") {
+
+        document.getElementById("createPage").style.display = "block";
+
+    }
+
+}
+
+
+/* --------------------------------------------------
+   RENDER FEED
+-------------------------------------------------- */
+
+function renderFeed() {
+
+    let feed = document.getElementById("feed");
+
+    feed.innerHTML = "";
+
+    posts.forEach(function(post) {
+
+        let postElement = document.createElement("div");
+
+        postElement.className = "post";
+
+        let isLiked =
+            likedPosts.includes(post.id);
+
+        let isSaved =
+            savedPosts.includes(post.id);
+
+        let isFollowing =
+            following.includes(post.username);
+
+        let mediaHTML = "";
+
+        if (post.type === "video") {
+
+            mediaHTML = `
+                <video
+                    class="media"
+                    controls
+                    loop
+                >
+                    <source
+                        src="${post.source}"
+                        type="video/mp4"
+                    >
+                </video>
+            `;
+
+        } else {
+
+            mediaHTML = `
+                <img
+                    class="media"
+                    src="${post.source}"
+                >
+            `;
+
+        }
+
+        let commentsHTML = "";
+
+        post.comments.forEach(function(comment) {
+
+            commentsHTML += `
+                <p>
+                    <strong>@${comment.username}</strong>
+                    ${comment.text}
+                </p>
+            `;
+
+        });
+
+
+        postElement.innerHTML = `
+
+            <div class="post-header">
+
+                <div class="avatar"></div>
+
+                <div class="username">
+                    @${post.username}
+                </div>
+
+                ${
+                    post.username !== currentUser
+                    ?
+                    `
+                    <button
+                        class="follow-button"
+                        onclick="toggleFollow('${post.username}')"
+                    >
+                        ${
+                            isFollowing
+                            ?
+                            "Following"
+                            :
+                            "Follow"
+                        }
+                    </button>
+                    `
+                    :
+                    ""
+                }
+
+            </div>
+
+
+            ${mediaHTML}
+
+
+            <div class="post-actions">
+
+                <button
+                    class="action-button ${isLiked ? "liked" : ""}"
+                    onclick="toggleLike(${post.id})"
+                >
+                    ❤️
+                </button>
+
+                <button
+                    class="action-button"
+                    onclick="focusComment(${post.id})"
+                >
+                    💬
+                </button>
+
+                <button
+                    class="action-button ${isSaved ? "saved" : ""}"
+                    onclick="toggleSave(${post.id})"
+                >
+                    🔖
+                </button>
+
+                <button
+                    class="action-button"
+                    onclick="sharePost(${post.id})"
+                >
+                    ↗️
+                </button>
+
+            </div>
+
+
+            <div class="like-count">
+
+                ${post.likes}
+                ${post.likes === 1 ? "like" : "likes"}
+
+            </div>
+
+
+            <div class="caption">
+
+                <strong>@${post.username}</strong>
+                ${post.caption}
+
+            </div>
+
+
+            <div class="comments">
+
+                ${commentsHTML}
+
+            </div>
+
+
+            <div class="comment-box">
+
+                <input
+                    id="comment-${post.id}"
+                    type="text"
+                    placeholder="Add a comment..."
+                >
+
+                <button
+                    onclick="addComment(${post.id})"
+                >
+                    Post
+                </button>
+
+            </div>
+
+        `;
+
+        feed.appendChild(postElement);
+
+    });
+
+}
+
+
+/* --------------------------------------------------
+   LIKE
+-------------------------------------------------- */
+
+function toggleLike(postId) {
+
+    let post =
+        posts.find(function(p) {
+            return p.id === postId;
+        });
+
+    if (!post) return;
+
+
+    if (likedPosts.includes(postId)) {
+
+        post.likes--;
+
+        likedPosts =
+            likedPosts.filter(function(id) {
+                return id !== postId;
+            });
+
+    } else {
+
+        post.likes++;
+
+        likedPosts.push(postId);
+
+    }
+
+    saveData();
+
+    renderFeed();
+
+}
+
+
+/* --------------------------------------------------
+   SAVE
+-------------------------------------------------- */
+
+function toggleSave(postId) {
+
+    if (savedPosts.includes(postId)) {
+
+        savedPosts =
+            savedPosts.filter(function(id) {
+                return id !== postId;
+            });
+
+    } else {
+
+        savedPosts.push(postId);
+
+    }
+
+    saveData();
+
+    renderFeed();
+
+}
+
+
+/* --------------------------------------------------
+   COMMENTS
+-------------------------------------------------- */
+
+function addComment(postId) {
+
+    let input =
+        document.getElementById(
+            "comment-" + postId
+        );
+
+    let text =
+        input.value.trim();
+
+    if (text === "") return;
+
+
+    let post =
+        posts.find(function(p) {
+            return p.id === postId;
+        });
+
+    if (!post) return;
+
+
+    post.comments.push({
+
+        username: currentUser,
+        text: text
+
+    });
+
+
+    input.value = "";
+
+    saveData();
+
+    renderFeed();
+
+}
+
+
+/* --------------------------------------------------
+   COMMENT FOCUS
+-------------------------------------------------- */
+
+function focusComment(postId) {
+
+    let input =
+        document.getElementById(
+            "comment-" + postId
+        );
+
+    if (input) {
+
+        input.focus();
+
+    }
+
+}
+
+
+/* --------------------------------------------------
+   FOLLOW
+-------------------------------------------------- */
+
+function toggleFollow(username) {
+
+    if (following.includes(username)) {
+
+        following =
+            following.filter(function(name) {
+                return name !== username;
+            });
+
+    } else {
+
+        following.push(username);
+
+    }
+
+    saveData();
+
+    renderFeed();
+
+}
+
+
+/* --------------------------------------------------
+   SHARE
+-------------------------------------------------- */
+
+function sharePost(postId) {
+
+    let text =
+        "Check out this Social Star post!";
+
+    if (
+        navigator.clipboard &&
+        navigator.clipboard.writeText
+    ) {
+
+        navigator.clipboard.writeText(text);
+
+        alert("Post link copied!");
+
+    } else {
+
+        alert("Share this post with your friends!");
+
+    }
+
+}
+
+
+/* --------------------------------------------------
+   CREATE POST
+-------------------------------------------------- */
+
+function createPost() {
+
+    let fileInput =
+        document.getElementById("postFile");
+
+    let caption =
+        document.getElementById("postCaption")
+            .value;
+
+    if (!fileInput.files.length) {
+
+        alert("Choose an image or video first.");
+
+        return;
+
+    }
+
+
+    let file =
+        fileInput.files[0];
+
+    let source =
+        URL.createObjectURL(file);
+
+
+    let type =
+        file.type.startsWith("video")
+        ?
+        "video"
+        :
+        "image";
+
+
+    let newPost = {
+
+        id: Date.now(),
+
+        username: currentUser,
+
+        type: type,
+
+        source: source,
+
+        caption: caption,
+
+        likes: 0,
+
+        comments: [],
+
+        saved: false
+
+    };
+
+
+    posts.unshift(newPost);
+
+    saveData();
+
+    fileInput.value = "";
+
+    document.getElementById("postCaption")
+        .value = "";
+
+    alert("Post created!");
+
+    showPage("home");
+
+}
+
+
+/* --------------------------------------------------
+   PROFILE
+-------------------------------------------------- */
+
+function renderProfile() {
+
+    let profileUsername =
+        localStorage.getItem("username")
+        ||
+        currentUser;
+
+
+    let bio =
+        localStorage.getItem("bio")
+        ||
+        "Welcome to my Social Star profile!";
+
+
+    let picture =
+        localStorage.getItem("profilePicture")
+        ||
+        "https://via.placeholder.com/100";
+
+
+    document.getElementById(
+        "profileUsername"
+    ).textContent =
+        "@" + profileUsername;
+
+
+    document.getElementById(
+        "profileBio"
+    ).textContent =
+        bio;
+
+
+    document.getElementById(
+        "profilePicture"
+    ).src =
+        picture;
+
+
+    let userPosts =
+        posts.filter(function(post) {
+
+            return post.username === currentUser;
+
+        });
+
+
+    document.getElementById(
+        "postCount"
+    ).textContent =
+        userPosts.length;
+
+
+    document.getElementById(
+        "followingCount"
+    ).textContent =
+        following.length;
+
+
+    document.getElementById(
+        "followerCount"
+    ).textContent =
+        0;
+
+
+    let profilePosts =
+        document.getElementById(
+            "profilePosts"
+        );
+
+
+    profilePosts.innerHTML = "";
+
+
+    userPosts.forEach(function(post) {
+
+        let media;
+
+        if (post.type === "video") {
+
+            media = document.createElement("video");
+
+            media.src = post.source;
+
+            media.controls = true;
+
+        } else {
+
+            media = document.createElement("img");
+
+            media.src = post.source;
+
+        }
+
+        profilePosts.appendChild(media);
+
+    });
+
+}
+
+
+/* --------------------------------------------------
+   EDIT PROFILE
+-------------------------------------------------- */
+
+function editProfile() {
+
+    document.getElementById(
+        "editUsername"
+    ).value =
+        localStorage.getItem("username")
+        ||
+        currentUser;
+
+
+    document.getElementById(
+        "editBio"
+    ).value =
+        localStorage.getItem("bio")
+        ||
+        "";
+
+
+    document.getElementById(
+        "editPicture"
+    ).value =
+        localStorage.getItem("profilePicture")
+        ||
+        "";
+
+
+    document.getElementById(
+        "profileModal"
+    ).style.display =
+        "flex";
+
+}
+
+
+function closeProfileModal() {
+
+    document.getElementById(
+        "profileModal"
+    ).style.display =
+        "none";
+
+}
+
+
+function saveProfile() {
+
+    let username =
+        document.getElementById(
+            "editUsername"
+        ).value.trim();
+
+
+    let bio =
+        document.getElementById(
+            "editBio"
+        ).value.trim();
+
+
+    let picture =
+        document.getElementById(
+            "editPicture"
+        ).value.trim();
+
+
+    if (username === "") {
+
+        alert("Username cannot be empty.");
+
+        return;
+
+    }
+
+
+    localStorage.setItem(
+        "username",
+        username
+    );
+
+    localStorage.setItem(
+        "bio",
+        bio
+    );
+
+    localStorage.setItem(
+        "profilePicture",
+        picture
+    );
+
+
+    currentUser = username;
+
+
+    closeProfileModal();
+
+    renderProfile();
+
+}
+
+
+/* --------------------------------------------------
+   DISCOVER
+-------------------------------------------------- */
+
+function renderDiscover(searchTerm = "") {
+
+    let results =
+        document.getElementById(
+            "discoverResults"
+        );
+
+
+    results.innerHTML = "";
+
+
+    let usernames = [];
+
+
+    posts.forEach(function(post) {
+
+        if (!usernames.includes(post.username)) {
+
+            usernames.push(post.username);
+
+        }
+
+    });
+
+
+    usernames.forEach(function(username) {
+
+        if (
+            searchTerm &&
+            !username
+                .toLowerCase()
+                .includes(
+                    searchTerm.toLowerCase()
+                )
+        ) {
+
+            return;
+
+        }
+
+
+        let card =
+            document.createElement("div");
+
+        card.className =
+            "creator-card";
+
+
+        card.innerHTML = `
+
+            <strong>
+                @${username}
+            </strong>
+
+            <br><br>
+
+            <button
+                onclick="toggleFollow('${username}')"
+            >
+                ${
+                    following.includes(username)
+                    ?
+                    "Following"
+                    :
+                    "Follow"
+                }
+            </button>
+
+        `;
+
+
+        results.appendChild(card);
+
+    });
+
+}
+
+
+/* --------------------------------------------------
+   SEARCH
+-------------------------------------------------- */
+
+function searchUsers() {
+
+    let term =
+        document.getElementById(
+            "searchInput"
+        ).value;
+
+
+    showPage("discover");
+
+    renderDiscover(term);
+
+}
+
+
+/* --------------------------------------------------
+   LOG OUT
+-------------------------------------------------- */
+
+function logOut() {
+
+    localStorage.removeItem("loggedIn");
+
+    window.location.href =
+        "index.html";
+
+}
+
+
+/* --------------------------------------------------
+   START
+-------------------------------------------------- */
+
+renderFeed();
+
+</script>
+
+</body>
+</html>
